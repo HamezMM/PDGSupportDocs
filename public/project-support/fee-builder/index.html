@@ -1599,7 +1599,7 @@ function buildDeliverablesExport(){
   });
   var pdg = r2(totalProjectFees()), ahf = r2(pdg * DISB);
   return {
-    schemaVersion:'1.2',
+    schemaVersion:'1.1',
     exportedAt:isoLocal(new Date()),
     boilerplateVersion:libVersion(),
     project:{projectNumber:pn,projectAddress1:piVal('projectAddress1')},
