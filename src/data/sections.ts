@@ -108,7 +108,7 @@ export const sections: Section[] = [
   {
     slug: 'project-support',
     title: 'Project Support',
-    description: 'Fee and permit calculators for proposals and project setup.',
+    description: 'Fee and permit calculators and a time tracker for proposals and project setup.',
     tools: [
       {
         title: 'PDG Fee Proposal Calculator',
@@ -126,6 +126,12 @@ export const sections: Section[] = [
         description: 'City of Calgary commercial building permit fees (base, Safety Codes, partial permit, lot grading) plus PDG’s 9% admin handling fee.',
         href: '/project-support/calgary-permit-fees/',
         tag: 'Calgary',
+      },
+      {
+        title: 'Time Tracker',
+        description: 'Start/stop timer with decimal hours, daily and weekly totals, editable history, CSV export and JSON backup. Times are stored in your browser only.',
+        href: '/project-support/time-tracker/',
+        tag: 'Timesheet',
       },
     ],
   },
