@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time tracker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#eef7f2);--mute:light-dark(#55605b,#9fb3a9);--em:#00a86b;--pink:light-dark(#ffd6e0,#3b1d26);--line:light-dark(#0b0b0b,#2c4a3c);--card:light-dark(#fff,#08201a);--red:light-dark(#c4183c,#ff7d95)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:0;border:2px solid var(--line);background:var(--card);padding:0 16px;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+input{font-size:16px;min-height:44px;border:2px solid var(--line);background:var(--card);padding:0 10px;border-radius:0;width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+header{background:var(--em);color:#04140d;border-bottom:2px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;padding-top:22px;padding-bottom:18px}
+header h1{font-size:clamp(32px,6vw,48px)}
+header label{font-size:14px;font-weight:600;display:grid;gap:2px;width:min(260px,100%)}
+header input{color:var(--ink)}
+
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:2px solid var(--line);margin-top:24px}
+.timer{background:var(--pink);padding:24px;display:grid;gap:14px;align-content:start;container-type:inline-size}
+.who{font-weight:800;font-size:20px}
+.clock{font-size:clamp(32px,16cqi,112px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+.decnow{font-size:22px;color:var(--mute);font-variant-numeric:tabular-nums}
+.decnow b{color:var(--ink)}
+#go{min-height:84px;font-size:28px;font-weight:800;background:var(--em);color:#04140d;border-width:3px}
+#go.on{background:var(--ink);color:var(--bg)}
+.stats{display:grid;grid-template-rows:repeat(3,1fr);border-left:2px solid var(--line)}
+.stat{padding:18px 22px;border-bottom:2px solid var(--line)}
+.stat:last-child{border-bottom:0}
+.stat span{display:block;color:var(--mute);font-size:14px}
+.stat b{font-size:clamp(32px,5vw,44px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat small{font-size:16px;font-weight:600;margin-left:4px}
+#msg{min-height:24px;font-size:14px;color:var(--mute);margin:10px 0 0}
+@media(max-width:720px){.top{grid-template-columns:minmax(0,1fr)}.stats{border-left:0;border-top:2px solid var(--line);grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr))}.stat{border-bottom:0;border-right:2px solid var(--line);padding:14px}.stat:last-child{border-right:0}}
+
+.hhead{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin:28px 0 12px}
+.hhead h2{font-size:32px}
+.hhead div{display:flex;gap:8px;flex-wrap:wrap}
+.day{border:2px solid var(--line);margin-bottom:16px}
+.dayh{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--em);color:#04140d;font-weight:800;border-bottom:2px solid var(--line)}
+.row{display:grid;grid-template-columns:8.5em 5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.t{font-variant-numeric:tabular-nums}
+.h{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.n{color:var(--mute);overflow-wrap:anywhere}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.acts button{min-height:40px;padding:0 12px;font-size:14px}
+.del{color:var(--red)}
+.ed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2fr);gap:10px;padding:14px;background:var(--pink);border-bottom:1px solid var(--line)}
+.ed label{font-size:13px;color:var(--mute);display:grid;gap:2px}
+.ed .acts{grid-column:1/-1}
+.err{color:var(--red);font-size:14px}
+.empty{border:2px dashed var(--line);padding:28px;text-align:center;color:var(--mute)}
+#csvbox{width:100%;min-height:120px;font:13px/1.4 ui-monospace,monospace;margin-bottom:16px}
+
+.data{border-top:2px solid var(--line);margin:32px 0 40px;padding-top:16px}
+.data p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.data .acts{gap:8px}
+.confirm{border:2px solid var(--red);padding:14px;margin-top:12px}
+.confirm p{color:var(--ink);font-size:16px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.row .n,.row .acts{grid-column:1/-1}.ed{grid-template-columns:repeat(2,minmax(0,1fr))}.ed .wide{grid-column:1/-1}}
+.pdg-topnav{position:sticky;top:0;z-index:1000;background:#17171a;color:#e8e8e2;font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:9px 18px;letter-spacing:.01em}
+.pdg-topnav a{color:inherit;text-decoration:none}
+.pdg-topnav a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="pdg-topnav"><a href="/">&larr; PDG Support Docs</a></div>
+<header>
+  <div class="wrap">
+    <h1>Time tracker</h1>
+    <label for="name">Your name<input id="name" autocomplete="name" placeholder="Used in CSV export"></label>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="top">
+    <div class="timer">
+      <div class="who" id="who"></div>
+      <div class="clock" id="clock">00:00:00</div>
+      <div class="decnow"><b id="decnow">0.00</b> hours</div>
+      <label for="note" style="font-size:14px;color:var(--mute);margin-bottom:-10px">Project / note (optional)</label>
+      <input id="note" placeholder="e.g. 26.93 site visit" autocomplete="off">
+      <button id="go">Start</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Today</span><b id="sToday">0.00</b><small>h</small></div>
+      <div class="stat"><span>This week</span><b id="sWeek">0.00</b><small>h</small></div>
+      <div class="stat"><span>Sessions today</span><b id="sCount">0</b></div>
+    </div>
+  </section>
+  <p id="msg" role="status"></p>
+
+  <section>
+    <div class="hhead">
+      <h2>History</h2>
+      <div><button id="add">+ Add entry</button><button id="csv">Copy CSV</button></div>
+    </div>
+    <textarea id="csvbox" readonly aria-label="CSV export" hidden></textarea>
+    <div id="hist"></div>
+  </section>
+
+  <section class="data">
+    <p>Times are saved in this browser on this computer only. Download a backup regularly: clearing browser data erases them.</p>
+    <div class="acts">
+      <button id="backup">Download backup</button>
+      <button id="restore">Restore backup</button>
+      <button id="wipe" class="del">Wipe all data</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <div class="confirm" id="confirm" hidden>
+      <p id="confirmText"></p>
+      <div class="acts"><button id="confirmYes" class="del"></button><button id="confirmNo">Cancel</button></div>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const KEY="pdg-time-tracker-v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const dec=ms=>(Math.max(0,ms)/36e5).toFixed(2);
+const clock=ms=>{const s=Math.floor(Math.max(0,ms)/1000);return pad(Math.floor(s/3600))+":"+pad(Math.floor(s/60)%60)+":"+pad(s%60)};
+const dkey=t=>{const d=new Date(t);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const hm=t=>{const d=new Date(t);return pad(d.getHours())+":"+pad(d.getMinutes())};
+const dayStart=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const weekStart=t=>{const d=new Date(dayStart(t));d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()};
+const dayLabel=k=>{const[y,m,d]=k.split("-").map(Number),now=new Date(),yest=new Date(now.getFullYear(),now.getMonth(),now.getDate()-1);
+  if(k===dkey(now))return"Today";if(k===dkey(yest))return"Yesterday";
+  return new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"})};
+const newId=()=>"e"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const say=t=>{$("#msg").textContent=t};
+
+/* ---- storage ---- */
+const blank=()=>({name:"",running:null,entries:[]});
+const isEntry=e=>e&&typeof e.id==="string"&&Number.isFinite(e.start)&&Number.isFinite(e.end)&&e.end>=e.start;
+function parse(text){
+  const d=JSON.parse(text);
+  if(!d||!Array.isArray(d.entries)||!d.entries.every(isEntry))throw new Error("not a time tracker backup");
+  return{name:String(d.name||""),running:d.running&&Number.isFinite(d.running.start)?{start:d.running.start,note:String(d.running.note||"")}:null,entries:d.entries};
+}
+let data=blank(),locked=false,editing=null,confirmDel=null,pending=null;
+function load(){
+  try{const raw=localStorage.getItem(KEY);data=raw?parse(raw):blank();locked=false}
+  catch(e){data=blank();locked=true;say("Saved data couldn't be read, so nothing will be overwritten. Restore a backup or wipe to start again.")}
+}
+function save(){
+  if(locked)return false;
+  try{localStorage.setItem(KEY,JSON.stringify(data));return true}
+  catch(e){say("NOT SAVED: this browser is blocking local storage. Download a backup before closing.");return false}
+}
+const sorted=()=>data.entries.slice().sort((a,b)=>b.start-a.start);
+
+/* ---- rendering ---- */
+function renderTimer(){
+  const r=data.running,now=Date.now(),el=r?now-r.start:0;
+  $("#who").textContent=r?"Running since "+(dkey(r.start)===dkey(now)?"":dayLabel(dkey(r.start))+" ")+hm(r.start):"Not running";
+  $("#clock").textContent=clock(el);
+  $("#decnow").textContent=dec(el);
+  const b=$("#go");b.textContent=r?"Stop":"Start";b.classList.toggle("on",!!r);
+  const ds=dayStart(now),ws=weekStart(now);
+  let today=0,week=0,count=0;
+  for(const e of data.entries){const d=e.end-e.start;if(e.start>=ds){today+=d;count++}if(e.start>=ws)week+=d}
+  if(r){today+=el;week+=el}
+  $("#sToday").textContent=dec(today);$("#sWeek").textContent=dec(week);$("#sCount").textContent=count;
+}
+function editor(e){
+  const s=e?e.start:Date.now()-36e5,en=e?e.end:Date.now();
+  return `<div class="ed">
+  <label class="wide">Date<input type="date" id="edD" value="${dkey(s)}"></label>
+  <label>Start<input type="time" id="edS" value="${hm(s)}"></label>
+  <label>End<input type="time" id="edE" value="${hm(en)}"></label>
+  <label class="wide">Project / note<input id="edN" value="${esc(e?e.note:"")}" autocomplete="off"></label>
+  <div class="acts"><button data-a="save">Save</button><button data-a="cancel">Cancel</button><span class="err" id="edErr"></span></div></div>`;
+}
+function renderHist(){
+  const list=sorted();let html=editing==="new"?`<div class="day">${editor(null)}</div>`:"";
+  if(!list.length&&editing!=="new"){$("#hist").innerHTML='<div class="empty">No times recorded yet. Press Start to begin.</div>';return}
+  const groups=new Map();for(const e of list){const k=dkey(e.start);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}
+  for(const[k,g]of groups){
+    const tot=g.reduce((a,e)=>a+(e.end-e.start),0);
+    html+=`<div class="day"><div class="dayh"><span>${esc(dayLabel(k))}</span><span>${dec(tot)} h</span></div>`;
+    for(const e of g){
+      if(editing===e.id){html+=editor(e);continue}
+      const acts=confirmDel===e.id
+        ?`<span class="err">Delete?</span><button class="del" data-a="yes" data-id="${esc(e.id)}">Yes</button><button data-a="no">No</button>`
+        :`<button data-a="edit" data-id="${esc(e.id)}">Edit</button><button class="del" data-a="del" data-id="${esc(e.id)}">Delete</button>`;
+      html+=`<div class="row"><span class="t">${hm(e.start)} – ${hm(e.end)}</span><span class="h">${dec(e.end-e.start)} h</span><span class="n">${esc(e.note||"")}</span><span class="acts">${acts}</span></div>`;
+    }
+    html+="</div>";
+  }
+  $("#hist").innerHTML=html;
+}
+function render(){renderTimer();renderHist()}
+function refreshAll(){editing=null;confirmDel=null;$("#csvbox").hidden=true;$("#name").value=data.name;$("#note").value=data.running?.note||"";render()}
+const blocked=()=>{if(locked)say("Saved data couldn't be read. Restore a backup or wipe before recording.");return locked};
+
+/* ---- timer ---- */
+$("#name").addEventListener("input",()=>{data.name=$("#name").value.trim();save()});
+$("#note").addEventListener("input",()=>{if(data.running){data.running.note=$("#note").value.trim();save()}});
+$("#go").addEventListener("click",()=>{
+  if(blocked())return;
+  const note=$("#note").value.trim(),r=data.running;
+  if(!r){data.running={start:Date.now(),note};if(save())say("Timer started.")}
+  else{const end=Date.now();data.entries.push({id:newId(),start:r.start,end,note});data.running=null;$("#note").value="";
+    if(save())say(dec(end-r.start)+" h recorded.")}
+  render();
+});
+
+/* ---- history ---- */
+$("#add").addEventListener("click",()=>{if(blocked())return;editing="new";confirmDel=null;renderHist();$("#edD").focus()});
+$("#hist").addEventListener("click",ev=>{
+  const b=ev.target.closest("button[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+  if(a==="edit"){editing=id;confirmDel=null;renderHist();$("#edS").focus();return}
+  if(a==="del"){confirmDel=id;renderHist();return}
+  if(a==="no"){confirmDel=null;renderHist();return}
+  if(a==="yes"){data.entries=data.entries.filter(e=>e.id!==id);confirmDel=null;save();render();return}
+  if(a==="cancel"){editing=null;renderHist();return}
+  if(a==="save"){
+    const D=$("#edD").value,S=$("#edS").value,E=$("#edE").value,N=$("#edN").value.trim(),err=$("#edErr");
+    if(!D||!S||!E){err.textContent="Fill in date, start and end.";return}
+    const[y,m,d]=D.split("-").map(Number),[sh,sm]=S.split(":").map(Number),[eh,em]=E.split(":").map(Number);
+    const old=editing==="new"?null:data.entries.find(e=>e.id===editing);
+    const overnight=old&&dkey(old.start)!==dkey(old.end);
+    let st=new Date(y,m-1,d,sh,sm).getTime(),en=new Date(y,m-1,d,eh,em).getTime();
+    if(overnight&&en<=st)en=new Date(y,m-1,d+1,eh,em).getTime();
+    if(old&&D===dkey(old.start)&&S===hm(old.start))st=old.start;
+    if(old&&D===dkey(old.start)&&E===hm(old.end))en=old.end;
+    if(en<=st){err.textContent="End must be after start.";return}
+    const e={id:old?old.id:newId(),start:st,end:en,note:N};
+    data.entries=data.entries.filter(x=>x.id!==e.id).concat(e);editing=null;
+    if(save())say("Saved "+dec(en-st)+" h.");
+    render();
+  }
+});
+
+$("#csv").addEventListener("click",()=>{
+  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const rows=["Name,Date,Start,End,Hours,Note"].concat(sorted().reverse().map(e=>[q(data.name),dkey(e.start),hm(e.start),hm(e.end),dec(e.end-e.start),q(e.note)].join(",")));
+  const txt=rows.join("\n"),box=$("#csvbox");
+  const show=()=>{box.value=txt;box.hidden=false;box.select();say("Select and copy the CSV below.")};
+  try{navigator.clipboard.writeText(txt).then(()=>{say("Copied "+(rows.length-1)+" entries as CSV.");box.hidden=true},show)}catch(e){show()}
+});
+
+/* ---- backup, restore, wipe ---- */
+function ask(text,label,action){pending=action;$("#confirmText").textContent=text;$("#confirmYes").textContent=label;$("#confirm").hidden=false;$("#confirmNo").focus()}
+const closeAsk=()=>{pending=null;$("#confirm").hidden=true};
+$("#confirmNo").addEventListener("click",closeAsk);
+$("#confirmYes").addEventListener("click",()=>{const a=pending;closeAsk();if(a)a()});
+
+$("#backup").addEventListener("click",()=>{
+  let body=JSON.stringify(data,null,2);
+  if(locked)body=localStorage.getItem(KEY);
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([body],{type:"application/json"}));
+  a.download="time-tracker-backup-"+dkey(Date.now())+".json";
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+$("#restore").addEventListener("click",()=>$("#file").click());
+$("#file").addEventListener("change",async()=>{
+  const f=$("#file").files[0];$("#file").value="";if(!f)return;
+  let next;try{next=parse(await f.text())}catch(e){say("That file isn't a time tracker backup. Nothing changed.");return}
+  ask("Replace everything here with "+next.entries.length+" entries from "+f.name+"?","Replace",()=>{
+    data=next;locked=false;const ok=save();refreshAll();if(ok)say("Backup restored.")});
+});
+$("#wipe").addEventListener("click",()=>{
+  ask("Permanently erase all "+data.entries.length+" entries, your name and any running timer? This can't be undone. Download a backup first if you might need them.","Yes, wipe everything",()=>{
+    try{localStorage.removeItem(KEY)}catch(e){say("Couldn't wipe: this browser is blocking local storage.");return}
+    data=blank();locked=false;refreshAll();say("All data wiped.")});
+});
+
+/* keep two open windows of this file in step */
+window.addEventListener("storage",ev=>{if(ev.key===KEY||ev.key===null){closeAsk();load();refreshAll()}});
+setInterval(()=>{if(data.running)renderTimer()},1000);
+load();refreshAll();
+}
+</script>
+</body>
+</html>
