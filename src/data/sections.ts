@@ -136,6 +136,19 @@ export const sections: Section[] = [
     ],
   },
   {
+    slug: 'standard-processes',
+    title: 'Standard Processes',
+    description: 'PDG standard operating procedures: who does what, and how the work gets done.',
+    tools: [
+      {
+        title: 'Project Startup SOP',
+        description: 'Responsibility and work abstract for the startup phase: 14 steps from inquiry to tentative scheduling, with roles, inputs, and the prospect-or-project gate.',
+        href: '/standard-processes/project-startup/',
+        tag: 'SOP',
+      },
+    ],
+  },
+  {
     slug: 'internal',
     title: 'Internal Tools',
     description: 'Automation references, scripting libraries and internal working documents.',

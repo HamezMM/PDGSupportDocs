@@ -11,6 +11,7 @@ Internal training guides, calculators, reference tools, and working documents fo
 | Building Code Tools | `/building-code/` | NBC calculators, slope calculator, fire-rated assemblies list |
 | Revit Support | `/revit/` | PDG Revit Tools reference |
 | Project Support | `/project-support/` | Fee proposal calculator, fee builder, Calgary permit fee calculator and time tracker |
+| Standard Processes | `/standard-processes/` | Project Startup SOP (interactive swimlane of the startup phase) |
 | Internal Tools | `/internal/` | Revit Add-in Academy, LISP routines, Playwright automations, folder restructure proposal |
 
 ## Local development

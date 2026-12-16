@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project startup SOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: toolbar of legend keys, then one shared 14-step sequence as list or swimlane; gate panel opens under step 02 */
+:root{--bg:#F4F4F1;--panel:#FFFFFF;--ink:#1E2124;--muted:#5C646B;--line:#D8D9D6;--lane1:#EEEEEA;--lane2:#E6E7E2;--focus:#1F6FB5;
+--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16181A;--panel:#202326;--ink:#ECEDEE;--muted:#9BA2A9;--line:#363A3E;--lane1:#1C1F21;--lane2:#25292C;--focus:#6FB1F0}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#16181A;--panel:#202326;--ink:#ECEDEE;--muted:#9BA2A9;--line:#363A3E;--lane1:#1C1F21;--lane2:#25292C;--focus:#6FB1F0}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--body);font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<style>
+.top{max-width:1000px;margin:0 auto;padding:28px 16px 0}
+.top h1{font:700 36px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;margin:0;text-wrap:balance}
+.top .sub{margin:8px 0 0;color:var(--muted);max-width:65ch}
+.top .hint{margin:12px 0 0;padding:8px 12px;border-left:4px solid var(--ink);background:var(--panel);max-width:65ch;font-weight:500}
+.top .rule{height:2px;background:var(--ink);margin-top:16px}
+</style>
+<h1>Project startup</h1>
+<p class="sub">Responsibility and work abstract for the startup phase. Each step shows who is involved, whose input is needed, and how the work gets done.</p>
+<p class="hint">The icons in the legend below are clickable. Select one or more to filter the swimlane view.</p>
+<div class="rule"></div>
+</header>
+
+<section class="tools" aria-label="Legend and controls">
+<style>
+.tools{max-width:1000px;margin:16px auto 0;padding:0 16px}
+.chipdefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 20px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.chipdefs h2{font:600 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.keys{display:flex;flex-direction:column;gap:6px}
+.key{display:flex;align-items:center;gap:10px;padding:4px 8px 4px 4px;border:1.5px solid transparent;border-radius:6px;background:none;cursor:pointer;text-align:left;min-height:36px}
+.key:hover{background:var(--bg)}
+.key[aria-pressed="true"]{border-color:var(--ink);background:var(--bg)}
+.key .kt{font-size:13px}
+.key .ks{display:block;color:var(--muted);font-size:12px}
+.sq{--s:30px;width:var(--s);height:var(--s);border-radius:4px;display:inline-grid;place-items:center;font:700 9px/1 var(--body);color:#fff;flex:none;letter-spacing:-.2px}
+.sq.MGMT{font-size:7.5px}
+.sq.BD{background:#B3261E}.sq.PM{background:#1F6FB5}.sq.OPS{background:#0F7F73}.sq.MGMT{background:#6A3FB5}
+.hex{width:48px;height:32px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);display:inline-grid;place-items:center;font:700 10px/1 var(--body);color:#1E2124;flex:none}
+.hex.INT{background:#F29A2E}.hex.EXT{background:#F2D12B}
+.pill{height:22px;padding:0 12px;border-radius:11px;display:inline-grid;place-items:center;font:600 11px/1 var(--body);color:#fff;flex:none}
+.pill.WK{background:#5E7A12}.pill.MTG{background:#C2257D}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--panel);padding:7px 14px;cursor:pointer;font-weight:500;min-height:36px}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:36px}
+.chk[hidden]{display:none}
+.chk input{width:18px;height:18px;accent-color:var(--ink)}
+.count{color:var(--muted);margin-left:auto}
+.clear{border:0;background:none;text-decoration:underline;cursor:pointer;color:var(--muted);padding:6px}
+.clear[hidden]{display:none}
+</style>
+<div class="chipdefs">
+  <div><h2>Role</h2><div class="keys" id="k-role"></div></div>
+  <div><h2>Input needed</h2><div class="keys" id="k-inp"></div></div>
+  <div><h2>Work mode</h2><div class="keys" id="k-mode"></div></div>
+</div>
+<div class="bar">
+  <div class="seg" role="group" aria-label="View">
+    <button type="button" data-view="swim" aria-pressed="true">Swimlane</button>
+    <button type="button" data-view="list" aria-pressed="false">Step list</button>
+  </div>
+  <label class="chk" for="quiz" id="quizlbl"><input type="checkbox" id="quiz"> Hide chips to quiz yourself</label>
+  <button type="button" class="clear" id="clear" hidden>Clear filters</button>
+  <span class="count" id="count" aria-live="polite"></span>
+</div>
+</section>
+
+<style>
+.viewwrap{max-width:1000px;margin:18px auto 0;padding:0 16px}
+/* list view */
+.head,.step{display:grid;grid-template-columns:52px minmax(0,1fr) 104px 56px 88px;align-items:center;gap:12px}
+.head{padding:8px 12px;background:var(--ink);color:var(--bg);font:600 11px/1 var(--body);letter-spacing:.1em;border-radius:6px 6px 0 0}
+.step{position:relative;padding:10px 12px 10px 18px;background:var(--panel);border-bottom:1px solid var(--line);transition:opacity .15s}
+.step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--stripe)}
+.step.dim,.box.dim{opacity:.26}
+.num{font:600 15px/1 var(--body);text-align:center}
+.title{font-size:15px;font-weight:500;min-width:0}
+.note{display:block;margin-top:3px;font-size:12.5px;font-weight:400;color:var(--muted);max-width:60ch}
+.chips{display:contents}
+.c{display:flex;gap:4px;align-items:center}
+.badge{width:38px;height:38px;margin:0 auto;display:grid;place-items:center;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--ink);color:var(--bg);font:600 11px/1 var(--body)}
+.gbtn{display:inline-block;margin-top:6px;padding:5px 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--panel);cursor:pointer;font-size:12.5px;font-weight:500}
+.gatelink{display:flex;align-items:center;gap:8px;padding:2px 12px 2px 14px;background:var(--bg);color:var(--muted);font-size:12px;min-height:30px}
+.gatelink svg{flex:none}
+.gatelink .ln{width:2px;height:20px;background:var(--muted);margin:0 -20px 0 0;display:none}
+.quiz .step:not(.rev),.quiz .box:not(.rev){cursor:pointer}
+.quiz .step:not(.rev) .chips>*,.quiz .box:not(.rev) .chips>*{filter:blur(7px);opacity:.8}
+.quiz .step:not(.rev)::after,.quiz .box:not(.rev)::after{content:"Click to reveal";position:absolute;right:12px;bottom:4px;font-size:11px;color:var(--muted)}
+.foot{margin:14px 0 0;font-size:12px;color:var(--muted)}
+@media (max-width:680px){
+  .head{display:none}
+  .step{grid-template-columns:40px minmax(0,1fr);row-gap:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px 12px;grid-column:2}
+  .step:first-of-type{border-radius:6px 6px 0 0}
+}
+</style>
+<main id="view" class="viewwrap"></main>
+<aside id="drawer" class="drawer" role="dialog" aria-label="Gate explanation" aria-hidden="true"></aside>
+
+<style>
+.gate{margin:0;padding:16px;background:var(--panel);border:2px solid var(--ink);border-top-width:0}
+.swimwrap+.gate{border-top-width:2px;margin-top:18px;border-radius:8px}
+.gate-q{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.gate-q .badge{margin:0;flex:none;width:44px;height:44px}
+.gate-q h3{font:700 22px/1.1 var(--display);letter-spacing:.03em;text-transform:uppercase;margin:0 0 4px;text-wrap:balance}
+.gate-q .q{font-size:16px;font-weight:600;margin:0;max-width:60ch}
+.gate-q .ctx{margin:6px 0 0;color:var(--muted);max-width:65ch}
+.answer{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.answer .seg button{padding:9px 16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.path{padding:14px;border-radius:8px;transition:opacity .15s}
+.path.prospect{border:2px dashed var(--ink)}
+.path.project{border:2px solid var(--ink)}
+.path.off{opacity:.3}
+.path h4{margin:0;font:700 20px/1 var(--display);letter-spacing:.05em;text-transform:uppercase}
+.path .def{margin:4px 0 10px;color:var(--muted)}
+.path h5{margin:12px 0 6px;font:600 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.path ul,.path ol{margin:0;padding-left:20px}
+.path li{margin:3px 0}
+.path a{color:var(--focus);font-weight:500}
+.sources{margin:12px 0 0;font-size:12px;color:var(--muted)}
+</style>
+
+<script>
+const ROLE_NAME={BD:"Business Development",PM:"Project Management",OPS:"Operations",MGMT:"Management"};
+const ROLE_COL={BD:"#B3261E",PM:"#1F6FB5",OPS:"#0F7F73",MGMT:"#6A3FB5"};
+const INP={INT:["Internal","Input from within the firm"],EXT:["External","Input from a client or consultant"]};
+const MODE={WK:["Work","Asynchronous, heads-down work"],MTG:["Meeting","Synchronous, in a meeting"]};
+const GATE_STEP=2;
+const STEPS=[
+ {n:1,t:"Field inquiry",r:["BD"],i:"EXT",m:"WK"},
+ {n:2,t:"Determine if this is a prospect or a project",r:["BD","PM","MGMT"],i:"INT",m:"WK",gate:true},
+ {n:3,t:"Schedule start-up meeting",r:["BD"],i:"INT",m:"WK"},
+ {n:4,t:"Send questionnaire to inquirer",r:["BD"],i:"EXT",m:"WK"},
+ {n:5,t:"Start-up / intro meeting",r:["BD","PM"],i:"EXT",m:"MTG"},
+ {n:6,t:"Determine program",r:["PM"],i:"INT",m:"WK"},
+ {n:7,t:"Prepare list of deliverables",r:["PM"],i:"INT",m:"WK"},
+ {n:8,t:"Prepare list of consultants",r:["PM"],i:"INT",m:"WK"},
+ {n:9,t:"Issue RFP to consultants",r:["PM"],i:"EXT",m:"WK"},
+ {n:10,t:"Create hour + fee budget",r:["PM"],i:"INT",m:"WK"},
+ {n:11,t:"Draft fee proposal document",r:["BD","PM"],i:"INT",m:"WK",pathNote:true},
+ {n:12,t:"Review fee + scope internally for approval",r:["PM"],i:"INT",m:"MTG"},
+ {n:13,t:"Present fee + scope to client",r:["BD","PM"],i:"EXT",m:"MTG"},
+ {n:14,t:"Tentative job scheduling",r:["PM"],i:"INT",m:"WK"}
+];
+const URL_PROSPECT="https://airtable.com/appDZKDvapg0r3c0h/tbl7knheomkfGmQ7T/viwf8s4x7RA0FHqFU/rec1oQkQq2uQVxWCx/fldSnhyVymeTnLOYe?copyLinkToCellOrRecordOrigin=gridView";
+const URL_PROJECT="https://airtable.com/appDZKDvapg0r3c0h/tbl7knheomkfGmQ7T/viwf8s4x7RA0FHqFU/recHP6C4Cigt9MgM6/fldSnhyVymeTnLOYe?copyLinkToCellOrRecordOrigin=gridView";
+
+const S={view:"swim",filters:new Set(),quiz:false,path:"both",gateOpen:true,rev:new Set()};
+const $=s=>document.querySelector(s);
+const roleKeys=Object.keys(ROLE_NAME);
+
+/* legend keys */
+function chipHTML(kind,k){
+  if(kind==="role")return `<span class="sq ${k}">${k}</span>`;
+  if(kind==="inp")return `<span class="hex ${k}">${k}</span>`;
+  return `<span class="pill ${k}">${MODE[k][0]}</span>`;
+}
+function buildKeys(){
+  $("#k-role").innerHTML=roleKeys.map(k=>keyBtn("role",k,ROLE_NAME[k],"")).join("");
+  $("#k-inp").innerHTML=Object.keys(INP).map(k=>keyBtn("inp",k,INP[k][0],INP[k][1])).join("");
+  $("#k-mode").innerHTML=Object.keys(MODE).map(k=>keyBtn("mode",k,MODE[k][0],MODE[k][1])).join("");
+}
+function keyBtn(kind,k,name,sub){
+  return `<button type="button" class="key" data-k="${k}" aria-pressed="false">${chipHTML(kind,k)}<span class="kt">${name}${sub?`<span class="ks">${sub}</span>`:""}</span></button>`;
+}
+
+/* filtering */
+function matches(s){
+  const f=[...S.filters];
+  const fr=f.filter(k=>k in ROLE_NAME),fi=f.filter(k=>k in INP),fm=f.filter(k=>k in MODE);
+  return (!fr.length||s.r.some(x=>fr.includes(x)))&&(!fi.length||fi.includes(s.i))&&(!fm.length||fm.includes(s.m));
+}
+function stripe(roles){
+  if(roles.length===1)return ROLE_COL[roles[0]];
+  const p=100/roles.length;
+  return "linear-gradient(to bottom,"+roles.map((r,i)=>`${ROLE_COL[r]} ${i*p}% ${(i+1)*p}%`).join(",")+")";
+}
+function chipsHTML(s,noRole){
+  return `<div class="chips">`+(noRole?"":`<div class="c c-r">${s.r.map(r=>`<span class="sq ${r}" title="${ROLE_NAME[r]}">${r}</span>`).join("")}</div>`)+
+  `<div class="c"><span class="hex ${s.i}" title="${INP[s.i][0]}: ${INP[s.i][1]}">${s.i}</span></div>`+
+  `<div class="c"><span class="pill ${s.m}" title="${MODE[s.m][1]}">${MODE[s.m][0]}</span></div></div>`;
+}
+function noteFor(s){
+  if(s.gate)return `<span class="note">Gate: can we guarantee billing for time spent? Yes makes it a Project. No makes it a Prospect.</span>`;
+  if(s.pathNote&&S.path==="prospect")return `<span class="note"><b>Prospect:</b> requires time to draft a proposal with Sales and the PM.</span>`;
+  if(s.pathNote&&S.path==="project")return `<span class="note"><b>Project:</b> the PM is responsible for drafting the proposal. Sales may be involved.</span>`;
+  return "";
+}
+function badge(s){return s.gate?`<span class="badge" title="Gate">${String(s.n).padStart(2,"0")}</span>`:String(s.n).padStart(2,"0");}
+function gateBtn(s){return s.gate?`<button type="button" class="gbtn" id="gbtn" aria-expanded="${S.gateOpen}">${S.gateOpen?"Hide":"Show"} Prospect vs Project setup</button>`:"";}
+function cls(s,base){return base+(matches(s)?"":" dim")+(S.rev.has(s.n)?" rev":"");}
+const diamond=(sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 23 12 12 23 1 12Z" fill="var(--ink)"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bg)" font-family="IBM Plex Sans,sans-serif">?</text></svg>`;
+
+/* gate panel */
+function gatePanel(){
+  const p=S.path;
+  const seg=(k,l)=>`<button type="button" data-path="${k}" aria-pressed="${p===k}">${l}</button>`;
+  return `<section class="gate" id="gate" aria-label="Prospect or project gate">
+  <div class="gate-q"><span class="badge" aria-hidden="true">${diamond(26)}</span><div>
+    <h3>Gate: prospect or project</h3>
+    <p class="q">Can we guarantee we will generate a billing for time spent on this activity?</p>
+    <p class="ctx">New inquiries arrive from several sources into Inquiry Receipt. BD, the PM or Management answers this one question. Yes is common with some GC clients, or where we have an ongoing standing fee agreement or retainer.</p>
+  </div></div>
+  <div class="answer"><div class="seg" role="group" aria-label="Answer the gate question">
+    ${seg("prospect","No: Prospect")}${seg("both","Compare both")}${seg("project","Yes: Project")}
+  </div></div>
+  <div class="cols">
+   <article class="path prospect${p==="project"?" off":""}"><h4>Prospect</h4>
+    <p class="def">Not guaranteed to bill. Held in the prospect pipeline until the fee agreement is approved.</p>
+    <h5>How it is set up</h5>
+    <ul>
+     <li>Folder is created in the PDG Prospects team instead of getting its own team and folder</li>
+     <li>Added to the Prospects diary</li>
+     <li>No project number is assigned</li>
+     <li>PM is assigned in conversation with the Operations lead</li>
+     <li>Requires time to draft a proposal with Sales and the PM</li>
+    </ul>
+    <h5>Workflow</h5>
+    <ol>
+     <li>Complete the New Prospect Form</li>
+     <li>Create the fee with the Fee Builder</li>
+     <li>Draft the fee agreement (FA)</li>
+     <li>Issue the FA</li>
+     <li>On approval, click Accept Prospect on the prospects dashboard. It triggers the automations that create the Team, the Monograph project and the ACC project, and the prospect continues on the Project path.</li>
+    </ol>
+    <p class="sources"><a href="${URL_PROSPECT}" target="_blank" rel="noopener">Example Prospect record in Airtable</a></p>
+   </article>
+   <article class="path project${p==="prospect"?" off":""}"><h4>Project</h4>
+    <p class="def">Guaranteed to bill. Set up for delivery straight away.</p>
+    <h5>How it is set up</h5>
+    <ul>
+     <li>Gets a Monograph project, Teams folder and ACC project right away</li>
+     <li>Added to the Active Projects diary</li>
+     <li>Project number is assigned</li>
+     <li>PM is assigned</li>
+     <li>PM is responsible for drafting the proposal. Sales may be involved.</li>
+    </ul>
+    <h5>Workflow</h5>
+    <ol>
+     <li>Complete the New Project Form. Submitting it triggers the automations that create the Team, the Monograph project and the ACC project.</li>
+     <li>Add the project to the Active Diary</li>
+    </ol>
+    <p class="sources"><a href="${URL_PROJECT}" target="_blank" rel="noopener">Example Project record in Airtable</a></p>
+   </article>
+  </div>
+  <p class="sources">Source: Inquiry Validation Workflow, Dec 11, 2026.</p>
+  </section>`;
+}
+
+/* list view */
+function listHTML(){
+  let h=`<div class="head" aria-hidden="true"><span>STEP</span><span>TASK</span><span>ROLE</span><span>INPUT</span><span>MODE</span></div>`;
+  STEPS.forEach(s=>{
+    if(s.n===GATE_STEP)h+=`<div class="gatelink">${diamond(22)}<span>Gate: is billing guaranteed? Yes: Project. No: Prospect.</span></div>`;
+    h+=`<div class="${cls(s,"step")}" data-n="${s.n}" style="--stripe:${stripe(s.r)}"${S.quiz?' tabindex="0" role="button" aria-label="Reveal step '+s.n+'"':""}>
+      <div class="num">${badge(s)}</div>
+      <div class="title">${s.t}${noteFor(s)}${gateBtn(s)}</div>${chipsHTML(s)}</div>`;
+    if(s.gate&&S.gateOpen)h+=gatePanel();
+  });
+  return h+`<p class="foot">Steps run in sequence from top to bottom. Where more than one role square appears, each of those roles takes part. Peake Design Group | SOP | Project startup phase | Rev. 26.12.16</p>`;
+}
+
+/* swimlane view */
+function laneOf(s){return s.r.length===1?(s.r[0]==="BD"?1:3):2;}
+function swimHTML(){
+  let h=`<div class="swimwrap"><div class="swin" id="swin">
+  <div class="lanes"><div class="lh" style="background:${ROLE_COL.BD}">BD</div>
+  <div class="lh" style="background:linear-gradient(90deg,${ROLE_COL.BD} 0 33%,${ROLE_COL.PM} 33% 66%,${ROLE_COL.MGMT} 66%)">SHARED: BD + PM (+ MGMT)</div>
+  <div class="lh" style="background:${ROLE_COL.PM}">PM</div></div>
+  <div class="rows" id="rows"><svg class="links" id="links" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" class="ah"/></marker></defs></svg>`;
+  STEPS.forEach((s,i)=>{
+    const g=s.gate;
+    h+=`<div class="${cls(s,"box")}${g?" gate-card":""}" data-n="${s.n}" style="grid-column:${laneOf(s)};grid-row:${i+1};--stripe:${stripe(s.r)}"${g?' tabindex="0" role="button" aria-haspopup="dialog" title="Open the gate explanation"':""}>
+      <div class="bt"><span class="bn">${String(s.n).padStart(2,"0")}</span><span class="bl">${s.t}</span></div>${noteFor(s)}${chipsHTML(s,true)}${g?'<span class="gtab" aria-hidden="true">GATE</span>':""}</div>`;
+  });
+  h+=`</div></div></div>`;
+  return h;
+}
+function drawLinks(){
+  const rows=$("#rows"),svg=$("#links");if(!rows||!svg)return;
+  const R=rows.getBoundingClientRect();
+  svg.setAttribute("viewBox",`0 0 ${R.width} ${R.height}`);
+  svg.setAttribute("width",R.width);svg.setAttribute("height",R.height);
+  const pos=[...rows.querySelectorAll(".box")].map(b=>{const r=b.getBoundingClientRect();return{x:r.left-R.left+r.width/2,t:r.top-R.top,b:r.bottom-R.top};});
+  let d="";
+  for(let i=0;i<pos.length-1;i++){
+    const a=pos[i],c=pos[i+1],ym=(a.b+c.t)/2;
+    d+=`<path class="lk" d="M${a.x} ${a.b} V${ym} H${c.x} V${c.t-1}" marker-end="url(#ah)"/>`;
+  }
+  svg.querySelectorAll(".lk,.gd,.gt").forEach(n=>n.remove());
+  svg.insertAdjacentHTML("beforeend",d);
+}
+
+/* render */
+function render(){
+  const v=$("#view");
+  v.classList.toggle("quiz",S.quiz);
+  v.innerHTML=S.view==="list"?listHTML():swimHTML();
+  if(S.view==="swim")requestAnimationFrame(drawLinks);
+  $("#quizlbl").hidden=S.view==="swim";
+  refreshDrawer();
+  const n=STEPS.filter(matches).length;
+  $("#count").textContent=S.filters.size?`Showing ${n} of ${STEPS.length} steps`:`${STEPS.length} steps`;
+  $("#clear").hidden=!S.filters.size;
+  document.querySelectorAll(".key").forEach(b=>b.setAttribute("aria-pressed",S.filters.has(b.dataset.k)));
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===S.view));
+}
+
+function refreshDrawer(){
+  if(!S.drawer)return;
+  $("#drawer").innerHTML=`<div class="dhead"><span>Step 02 gate</span><button type="button" class="dbtn" id="dclose"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1 11 11M11 1 1 11" stroke="currentColor" stroke-width="2"/></svg>Close</button></div>`+gatePanel();
+}
+function openDrawer(){
+  if(S.drawer)return;S.drawer=true;refreshDrawer();
+  const d=$("#drawer");d.classList.add("open");d.setAttribute("aria-hidden","false");
+  const c=$("#dclose");if(c)c.focus({preventScroll:true});
+}
+function closeDrawer(){
+  const d=$("#drawer");S.drawer=false;d.classList.remove("open");d.setAttribute("aria-hidden","true");
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest("#dclose")){closeDrawer();return;}
+  if(e.target.closest(".box.gate-card")&&S.view==="swim"){openDrawer();return;}
+  if(S.drawer&&e.target.closest("#view")&&!e.target.closest("#drawer"))closeDrawer();
+  const key=e.target.closest(".key");
+  if(key){const k=key.dataset.k;S.filters.has(k)?S.filters.delete(k):S.filters.add(k);return render();}
+  const vw=e.target.closest("[data-view]");if(vw){S.view=vw.dataset.view;S.drawer=false;closeDrawer();if(S.view==="swim"){S.quiz=false;$("#quiz").checked=false;S.rev.clear();}return render();}
+  const pa=e.target.closest("[data-path]");if(pa){S.path=pa.dataset.path;return render();}
+  if(e.target.closest("#clear")){S.filters.clear();return render();}
+  if(e.target.closest("#gbtn")){S.gateOpen=!S.gateOpen;return render();}
+  const st=e.target.closest(".step,.box");
+  if(st&&S.quiz&&!e.target.closest("a,button")){const n=+st.dataset.n;S.rev.has(n)?S.rev.delete(n):S.rev.add(n);return render();}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&S.drawer){closeDrawer();return;}
+  if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("gate-card")){e.preventDefault();openDrawer();return;}
+  if((e.key==="Enter"||e.key===" ")&&S.quiz){const st=e.target.closest(".step,.box");
+    if(st&&e.target===st){e.preventDefault();const n=+st.dataset.n;S.rev.has(n)?S.rev.delete(n):S.rev.add(n);render();
+      const again=document.querySelector(`[data-n="${n}"]`);if(again)again.focus();}}
+});
+$("#quiz").addEventListener("change",e=>{S.quiz=e.target.checked;S.rev.clear();render();});
+window.addEventListener("resize",()=>{if(S.view==="swim")drawLinks();});
+buildKeys();render();
+</script>
+
+<style>
+/* swimlane rules sit after the markup they style, kept with the script that draws the connectors */
+.swimwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.swin{min-width:760px}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr)}
+.lh{padding:9px 8px;text-align:center;color:#fff;font:600 12px/1.2 var(--body);letter-spacing:.1em}
+.rows{position:relative;display:grid;grid-template-columns:repeat(3,1fr);row-gap:28px;padding:18px 0;background:linear-gradient(to right,var(--lane1) 33.333%,var(--lane2) 33.333% 66.666%,var(--lane1) 66.666%)}
+.links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.lk{fill:none;stroke:var(--muted);stroke-width:1.6}
+.ah{fill:var(--muted)}
+.gd{fill:var(--ink)}
+.gt{font:700 8px var(--body);letter-spacing:.08em;fill:var(--ink)}
+.box{position:relative;z-index:1;margin:0 10px;padding:9px 10px 9px 16px;background:var(--panel);border:1.5px solid var(--ink);border-radius:6px;transition:opacity .15s;min-width:0}
+.box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--stripe);border-radius:4px 0 0 4px}
+.box .bt{display:flex;gap:8px;align-items:flex-start}
+.box .bn{font-weight:600;min-width:20px}
+.box .bl{font-weight:500;font-size:13.5px;line-height:1.3}
+.box .badge.sm{width:30px;height:30px;font-size:10px;margin:-4px 0 -4px -4px}
+.box .note{font-size:11.5px;margin-left:28px}
+.box .chips{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:8px;align-items:center}
+.box .c-r .sq{--s:24px;font-size:7.5px}
+.box .c-r .sq.MGMT{font-size:6px;letter-spacing:-.3px}
+.box .hex{width:40px;height:26px;font-size:9px}
+.box .pill{height:20px;font-size:10.5px;padding:0 10px}
+.box.rev::after,.box.dim::after{content:none}
+.box.gate-card{cursor:pointer;padding-right:42px}
+.box.gate-card:hover{box-shadow:0 0 0 3px var(--focus)}
+.gtab{position:absolute;right:0;top:0;bottom:0;width:30px;display:grid;place-items:center;background:#D61F1F;color:#fff;border-radius:0 4px 4px 0;font:700 12px/1 var(--body);letter-spacing:.3em;writing-mode:vertical-rl}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,92vw);background:var(--panel);color:var(--ink);border-left:2px solid var(--ink);box-shadow:-8px 0 24px rgba(0,0,0,.22);overflow-y:auto;z-index:20;padding:0 16px 24px;transform:translateX(102%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
+.drawer.open{transform:none;visibility:visible;transition:transform .22s ease}
+.dhead{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:var(--panel);padding:12px 0;margin-bottom:14px;border-bottom:1px solid var(--line);font:600 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dbtn{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--panel);cursor:pointer;font:500 13px/1 var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
+.drawer .gate{border:0;padding:0;margin:0}
+</style>
+</body>
+</html>
